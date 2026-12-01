@@ -37,3 +37,56 @@
 - [ERD диаграммасы](docs/database/erd.png)
 - [SQL деректер қоры](docs/database/schema.sql)
 - [SQL сұраныстарының нәтижелері](docs/database/query-results.png)
+
+## Интерфейс
+
+### Навигация
+
+![Навигация диаграммасы](docs/ui/navigation.png)
+
+- [Навигация диаграммасы (draw.io)](docs/ui/navigation.drawio)
+- [Интерфейсті бағалау](docs/ui/evaluation.md)
+
+### Экран макеттері
+
+- [01. Кіру](docs/ui/screens/01-login.png) · [қате күйі](docs/ui/screens/01b-login-error.png)
+- [02. Басты бет](docs/ui/screens/02-home.png)
+- [03. Дәрілер тізімі](docs/ui/screens/03-medicines.png)
+- [04. Дәрі қосу формасы](docs/ui/screens/04-add-medicine.png) · [тексеру қателері](docs/ui/screens/04b-add-medicine-errors.png)
+- [05. Тексеру нәтижесі: жарамды](docs/ui/screens/05-result-valid.png) · [мерзімі өткен (alt қате тармағы)](docs/ui/screens/05b-result-expired.png)
+- [06. Мерзімі өткендер](docs/ui/screens/06-expired.png)
+- [07. Пайдаланушылар және рөлдер](docs/ui/screens/07-users.png)
+
+### Түстер
+
+| Түс | Коды | Қолданылуы |
+|---|---|---|
+| Қою көк-сұр | `#1F2937` | Мәтін, тақырып жолағы, негізгі батырмалар, жиектер |
+| Ақ | `#FFFFFF` | Фон |
+| Жасыл | `#15803D` | «Жарамды» күйі |
+| Сары | `#FACC15` | «Мерзімі жақын» күйі |
+| Қызыл | `#B91C1C` | «Мерзімі өткен» күйі және қате хабарламалары |
+
+### Күй (status) түстері
+
+`schema.sql`-де бөлек `status` бағаны жоқ. Күй `medicines.expiry_date` бағаны мен ағымдағы күн бойынша есептеледі.
+
+| Күйі | Шарты | Түсі |
+|---|---|---|
+| Жарамды | `expiry_date` ағымдағы күннен 30 күннен артық кейін | Жасыл `#15803D` |
+| Мерзімі жақын | `expiry_date` бүгіннен бастап 30 күн ішінде (қоса алғанда) | Сары `#FACC15` |
+| Мерзімі өткен | `expiry_date` ағымдағы күннен бұрын | Қызыл `#B91C1C` |
+
+Макеттердегі күйлер 01.12.2026 күніне есептелген.
+
+### Сәйкестік кестесі
+
+| Экран | Талап | Кесте және бағандар |
+|---|---|---|
+| 01. Кіру | Т1 | `users`: username, password_hash |
+| 02. Басты бет | Т5, Т6 | `notifications`: medicine_id, message, created_at; `medicines`: name, expiry_date |
+| 03. Дәрілер тізімі | Т4, Т8 | `medicines`: medicine_id, name, category_id, quantity, expiry_date; `categories`: name |
+| 04. Дәрі қосу формасы | Т3, Т4 | `medicines`: medicine_id, name, category_id, quantity, expiry_date; `categories`: category_id, name |
+| 05. Тексеру нәтижесі | Т5, Т6 | `medicines`: medicine_id, name, category_id, quantity, expiry_date; `categories`: name |
+| 06. Мерзімі өткендер | Т7 | `medicines`: medicine_id, name, category_id, quantity, expiry_date; `categories`: name |
+| 07. Пайдаланушылар және рөлдер | Т2 | `users`: user_id, username, password_hash; `user_roles`: user_id, role_id; `roles`: role_id, name |
